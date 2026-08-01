@@ -105,7 +105,7 @@ export const useDashboardStore = create<DashboardState>()(
         tabs: Object.fromEntries(
           Object.entries(state.tabs).map(([id, tab]) => [id, { ...tab, rows: tab.rows.slice(0, 2000) }])
         ),
-      }) as DashboardState,
+   }) as unknown as DashboardState,
     }
   )
 );
