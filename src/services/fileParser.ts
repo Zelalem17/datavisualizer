@@ -62,11 +62,12 @@ function cleanRows(rows: DataRow[]): DataRow[] {
       for (const [key, value] of Object.entries(row)) {
         const cleanKey = key.trim();
         if (!cleanKey) continue;
-        if (typeof value === "string") {
+        
+       if (typeof value === "string") {
           const trimmed = value.trim();
           out[cleanKey] = trimmed === "" ? null : trimmed;
-        } else if (value instanceof Date) {
-          out[cleanKey] = value.toISOString();
+        } else if ((value as any) instanceof Date) {
+          out[cleanKey] = (value as unknown as Date).toISOString();
         } else {
           out[cleanKey] = value as any;
         }
