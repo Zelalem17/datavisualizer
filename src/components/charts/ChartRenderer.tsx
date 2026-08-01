@@ -1,6 +1,5 @@
 import { useMemo, useRef } from "react";
 import ReactECharts from "echarts-for-react";
-import type { EChartsInstance } from "echarts-for-react";
 import { useThemeStore } from "@/store/themeStore";
 import { buildOptionForWidget } from "./chartConfigBuilders";
 import type { DataRow, Widget } from "@/types";
@@ -10,8 +9,8 @@ interface ChartRendererProps {
   rows: DataRow[];
   /** Drill-down: called when the user clicks a category/bar/point. */
   onDrillDown?: (field: string, value: string) => void;
-  /** Exposes the underlying ECharts instance for PNG export. */
-  chartRef?: React.MutableRefObject<EChartsInstance | null>;
+  /** Exposes the underlying chart component instance for PNG export. */
+  chartRef?: React.MutableRefObject<any>;
 }
 
 export default function ChartRenderer({ widget, rows, onDrillDown, chartRef }: ChartRendererProps) {
